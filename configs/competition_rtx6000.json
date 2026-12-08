@@ -1,0 +1,67 @@
+{
+  "hardware": "1x NVIDIA RTX PRO 6000 Blackwell (96 GiB VRAM)",
+  "model": {
+    "checkpoint": "qwen3-8-flash-next-mixed-nvfp4-fp8",
+    "served_model_name": "qwen3.8-flash-next-reap360",
+    "weights_precision": {
+      "routed_experts": "nvfp4",
+      "attention": "fp8",
+      "other": "bfloat16"
+    },
+    "expert_pruning": {
+      "method": "REAP360",
+      "kept_experts_per_layer": 360,
+      "original_experts_per_layer": 512,
+      "num_layers": 48,
+      "pruning_table": "configs/expert_prune_table.json",
+      "draft_weights_unchanged": true
+    },
+    "cpu_offload": ["token_embeddings", "ngram_embeddings"]
+  },
+  "serving": {
+    "host": "127.0.0.1",
+    "port": 8000,
+    "tensor_parallel_size": 1,
+    "gpu_memory_utilization": 0.94,
+    "kv_cache_format": "k4v4",
+    "kv_cache_group_size": 64,
+    "draft_and_indexer_kv_dtype": "fp8",
+    "max_num_seqs": 48,
+    "max_model_len": 147072,
+    "max_num_batched_tokens": 4096,
+    "enable_chunked_prefill": true,
+    "enable_prefix_caching": true,
+    "cudagraph_max_size": 192,
+    "speculative_decoding": {
+      "method": "mtp",
+      "num_speculative_tokens": 3
+    },
+    "gdn_output_state_cache_mode": 2,
+    "gdn_state_interval_tokens": 1664,
+    "max_image_pixels": 409600,
+    "reasoning_parser": "qwen3",
+    "tool_call_parser": "qwen3_coder",
+    "reasoning_effort": "xhigh"
+  },
+  "harness": {
+    "context_window_tokens": 92000,
+    "trim_drop_tokens": 32000,
+    "summary_interval_tokens": 30000,
+    "drain_stop_at_summaries": true,
+    "expose_reset": true,
+    "preserve_raw_reasoning_history": true,
+    "preserve_helpers_on_timeout": true,
+    "sandbox_memory_limit_gib": 16,
+    "per_game_limit_minutes": 532
+  },
+  "safety": {
+    "competition_budget_seconds": 32400,
+    "game_stop_margin_seconds": 300,
+    "engine_stop_margin_seconds": 60,
+    "supervisor_kill_margin_seconds": 15,
+    "guard_poll_seconds": 20,
+    "guard_max_restarts": 3,
+    "guard_ready_timeout_seconds": 3600,
+    "max_consecutive_failures_after_crash": 200
+  }
+}

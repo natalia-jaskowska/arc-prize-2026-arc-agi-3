@@ -1,0 +1,35 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local data, logs, and weights
+data/
+outputs/
+results/
+runs/
+weights/
+*.safetensors
+*.bin
+*.bundle
+*.log
+*.jsonl
+diagnostics.html
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/
+*.swp

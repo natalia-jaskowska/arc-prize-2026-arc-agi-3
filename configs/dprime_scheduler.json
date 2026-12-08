@@ -1,0 +1,35 @@
+{
+  "priority": {
+    "formula": "D_prime",
+    "level_pow": 0.5,
+    "eff_const": 450.0,
+    "eff_pow": 2.5,
+    "pace_pow": 0.4,
+    "pace_ref": 30000.0,
+    "c_action": 0.1,
+    "action_scale": 115.0,
+    "c_token": 0.9,
+    "token_scale": 675659.0,
+    "lin_floor": 0.1,
+    "rel_pow": 0.5,
+    "b1": 10.0,
+    "b2": 14.0,
+    "b3": 16.0,
+    "fade": 0.6,
+    "cold_bonus": 2.0
+  },
+  "admission": {
+    "start_slots": 42,
+    "min_slots": 39,
+    "max_slots": 48,
+    "kv_low": 0.80,
+    "kv_high": 0.86,
+    "hit_low": 0.83,
+    "hit_ok": 0.87,
+    "hit_window_seconds": 180.0,
+    "hit_min_queries": 300000,
+    "poll_interval_seconds": 10.0,
+    "step_up_cooldown_seconds": 30.0,
+    "step_down_cooldown_seconds": 20.0
+  }
+}

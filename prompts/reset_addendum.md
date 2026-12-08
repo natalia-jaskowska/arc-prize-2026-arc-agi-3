@@ -1,0 +1,1 @@
+- `RESET` restarts the current level, including its action/time bar; completed levels are kept. Spent actions still count and RESET costs one more, so reset only when starting over takes fewer actions than continuing. Never burn the remaining actions to force a restart; use RESET. RESET must be the first game action in a Python snippet (inspection may precede it).
